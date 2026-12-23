@@ -38,9 +38,9 @@ pipenv run python -c 'import os; from microblog import flask_app; flask_app.conf
 
 Then open http://127.0.0.1:5000/.
 
-The app sets no `SECRET_KEY`, so the plain `pipenv run flask run` serves the home page but returns an error on `/login`. The command above sets a temporary key for that run.
+The app sets no `SECRET_KEY`, so the plain `pipenv run flask --app microblog run` serves the home page but returns an error on `/login`. The command above sets a temporary key for that run.
 
-`flask_app.db` is committed and already at the latest migration. `pipenv run flask db upgrade` is only needed for a new database. The posts on the home page are hard-coded sample data, and signing in only shows a message.
+`flask_app.db` is committed and already at the latest migration. `pipenv run flask --app microblog db upgrade` is only needed for a new database. The posts on the home page are hard-coded sample data, and signing in only shows a message.
 
 ## Built With:
 
