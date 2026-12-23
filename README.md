@@ -27,27 +27,20 @@ This assessment introduces Flask through the [Flask Mega Tutorial](https://blog.
 
 ## Getting Started
 
-### Running the Application
+### Run it
+Needs Python 3.13 and [Pipenv](https://pipenv.pypa.io/).
 
-Clone this repository to your local machine
-Use pipenv to create a python 3 virtual environment at the top level of your microblog folder, 
+```sh
+pipenv sync --dev
+export SECRET_KEY_FOR_RUN="$(openssl rand -hex 32)"
+pipenv run python -c 'import os; from microblog import flask_app; flask_app.config["SECRET_KEY"] = os.environ["SECRET_KEY_FOR_RUN"]; flask_app.run(host="127.0.0.1", port=5000)'
+```
 
-To run the application in terminal:
+Then open http://127.0.0.1:5000/.
 
-    FLASK_APP=microblog.py 
-    
-and execute:
-        
-        flask run
----
+The app sets no `SECRET_KEY`, so the plain `pipenv run flask --app microblog run` serves the home page but returns an error on `/login`. The command above sets a temporary key for that run.
 
- Or enter this command into the terminal while in the project directory 
-
-          python microblog.py
-
-Then, open the site by entering the following URL in your web browser's address bar:
-
-        http://localhost:5000/ 
+`flask_app.db` is committed and already at the latest migration. `pipenv run flask --app microblog db upgrade` is only needed for a new database. The posts on the home page are hard-coded sample data, and signing in only shows a message.
 
 ## Built With:
 
